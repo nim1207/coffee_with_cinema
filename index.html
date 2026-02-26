@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Coffee with Cinema ☕🎬</title>
+  <link rel="stylesheet" href="/static/css/style.css"/>
+</head>
+<body>
+
+<div id="page1" class="page active">
+  <div class="landing-container">
+    <div class="film-strip top"></div>
+    <h1 class="main-title">☕ Coffee with Cinema</h1>
+    <p class="tagline">Cinema. Cinema. Cinema.</p>
+    <p class="sub-tagline">Turn your story idea into a full screenplay, character bible &amp; sound design — powered by IBM Granite AI, running 100% locally.</p>
+    <button class="cta-button" onclick="openModal()">✨ Start Creating</button>
+    <div class="film-strip bottom"></div>
+  </div>
+</div>
+
+<div id="username-modal" class="modal-overlay" style="display:none">
+  <div class="modal-box">
+    <h2>🎬 What's your name, Filmmaker?</h2>
+    <p>We'll personalise your session.</p>
+    <input id="username-input" type="text" placeholder="Enter your name..." maxlength="40"
+           oninput="document.getElementById('continue-btn').disabled=!this.value.trim()"
+           onkeydown="if(event.key==='Enter')submitUsername()"/>
+    <button id="continue-btn" class="cta-button" disabled onclick="submitUsername()">Continue →</button>
+  </div>
+</div>
+
+<div id="page2" class="page">
+  <div class="greeting-header">
+    <h2>🎥 Welcome, <span id="welcome-name">Filmmaker</span>! Let's create something amazing ✨</h2>
+  </div>
+  <div class="dashboard-container">
+    <nav class="sidebar">
+      <p class="sidebar-label">YOUR PROJECT</p>
+      <div class="sidebar-item" onclick="showPage('page3')">
+        <span class="sidebar-number">1</span>
+        <div><strong>Story Line</strong><br/><small>Input your concept</small></div>
+      </div>
+      <div class="sidebar-item disabled" id="nav-screenplay">
+        <span class="sidebar-number">2</span>
+        <div><strong>Screenplay</strong><br/><small>Formatted script</small></div>
+      </div>
+      <div class="sidebar-item disabled" id="nav-characters">
+        <span class="sidebar-number">3</span>
+        <div><strong>Characters</strong><br/><small>Profile bibles</small></div>
+      </div>
+      <div class="sidebar-item disabled" id="nav-sound">
+        <span class="sidebar-number">4</span>
+        <div><strong>Sound Design</strong><br/><small>Audio plan</small></div>
+      </div>
+    </nav>
+    <div class="dashboard-main">
+      <div class="welcome-card">
+        <h3>🎞️ How it works</h3>
+        <ol>
+          <li>Click <strong>Story Line</strong> and describe your concept</li>
+          <li>Hit <strong>Generate Content</strong> — AI builds outline then full script</li>
+          <li>Browse Screenplay, Characters &amp; Sound Design tabs</li>
+          <li>Download each as <strong>TXT, PDF</strong> or <strong>DOCX</strong></li>
+        </ol>
+        <p class="tip">💡 <em>Generation now takes 2–4 minutes for a full screenplay. The wait is worth it.</em></p>
+        <button class="health-btn" onclick="checkHealth()">🔍 Check Ollama Status</button>
+        <p id="health-result" style="margin-top:10px;font-size:.85rem;color:#aef"></p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="page3" class="page">
+  <div class="content-header">
+    <button class="back-btn" onclick="showPage('page2')">← Dashboard</button>
+    <h2>📝 Your Story Concept</h2>
+  </div>
+  <div class="story-container">
+    <label for="story-input">Describe your story — the more detail, the richer the output:</label>
+    <textarea id="story-input"
+      placeholder="e.g. A young detective in 1940s noir Los Angeles discovers that the city's most powerful crime boss is her long-lost father. As she investigates a string of murders, she must choose between justice and family loyalty..."></textarea>
+    <div class="char-counter"><span id="char-count">0</span> / 3000</div>
+    <button id="generate-btn" class="generate-btn" onclick="generateContent()">🎬 Generate Content</button>
+    <p id="gen-error" class="error-msg" style="display:none"></p>
+  </div>
+</div>
+
+<div id="page4" class="page">
+  <div class="content-header">
+    <button class="back-btn" onclick="showPage('page2')">← Dashboard</button>
+    <h2>🎭 Screenplay</h2>
+    <div class="download-group">
+      <button class="dl-btn" onclick="dl('screenplay','txt')">⬇ TXT</button>
+      <button class="dl-btn" onclick="dl('screenplay','pdf')">⬇ PDF</button>
+      <button class="dl-btn" onclick="dl('screenplay','docx')">⬇ DOCX</button>
+    </div>
+  </div>
+  <div class="output-container">
+    <pre id="screenplay-content" class="screenplay-text"></pre>
+  </div>
+</div>
+
+<div id="page5" class="page">
+  <div class="content-header">
+    <button class="back-btn" onclick="showPage('page2')">← Dashboard</button>
+    <h2>👥 Character Profiles</h2>
+    <div class="download-group">
+      <button class="dl-btn" onclick="dl('characters','txt')">⬇ TXT</button>
+      <button class="dl-btn" onclick="dl('characters','pdf')">⬇ PDF</button>
+      <button class="dl-btn" onclick="dl('characters','docx')">⬇ DOCX</button>
+    </div>
+  </div>
+  <div class="output-container">
+    <pre id="characters-content" class="output-text"></pre>
+  </div>
+</div>
+
+<div id="page6" class="page">
+  <div class="content-header">
+    <button class="back-btn" onclick="showPage('page2')">← Dashboard</button>
+    <h2>🎵 Sound Design Plan</h2>
+    <div class="download-group">
+      <button class="dl-btn" onclick="dl('sound_design','txt')">⬇ TXT</button>
+      <button class="dl-btn" onclick="dl('sound_design','pdf')">⬇ PDF</button>
+      <button class="dl-btn" onclick="dl('sound_design','docx')">⬇ DOCX</button>
+    </div>
+  </div>
+  <div class="output-container">
+    <pre id="sound-content" class="output-text"></pre>
+  </div>
+</div>
+
+<script src="/static/js/app.js"></script>
+</body>
+</html>
